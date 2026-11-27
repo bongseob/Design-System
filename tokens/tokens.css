@@ -1,0 +1,226 @@
+/* ==========================================================================
+   DailyMaker Design System (DMDS) - 디자인 토큰 (CSS Custom Properties)
+   신뢰와 명료함 중심의 모던 뱅킹 파운데이션
+   ========================================================================== */
+
+:root {
+  /* 1. Primitive Color Palette */
+  --dm-blue-50: #eef3ff;
+  --dm-blue-100: #dce6ff;
+  --dm-blue-200: #b8ceff;
+  --dm-blue-400: #5a85ff;
+  --dm-blue-500: #2558e8;
+  --dm-blue-600: #1a46c8;
+  --dm-blue-700: #1437a1;
+  --dm-blue-800: #0f297a;
+  --dm-blue-900: #0a1b52;
+
+  --dm-slate-0: #ffffff;
+  --dm-slate-50: #f6f8fb;
+  --dm-slate-100: #edf1f7;
+  --dm-slate-200: #dce2ec;
+  --dm-slate-300: #c2ccdc;
+  --dm-slate-400: #8f9cb2;
+  --dm-slate-500: #66748c;
+  --dm-slate-600: #47556d;
+  --dm-slate-700: #2e3a4f;
+  --dm-slate-800: #1b2436;
+  --dm-slate-900: #111827;
+  --dm-slate-950: #0b101b;
+
+  /* 2. Semantic Tokens - Light Mode (기본) */
+  --dm-bg-canvas: var(--dm-slate-50);
+  --dm-bg-surface: var(--dm-slate-0);
+  --dm-bg-subtle: var(--dm-slate-100);
+  --dm-bg-elevated: var(--dm-slate-0);
+  --dm-bg-brand-subtle: var(--dm-blue-50);
+  --dm-bg-overlay: rgba(11, 16, 27, 0.52);
+
+  --dm-text-primary: var(--dm-slate-900);
+  --dm-text-secondary: var(--dm-slate-600);
+  --dm-text-tertiary: var(--dm-slate-500);
+  --dm-text-disabled: var(--dm-slate-400);
+  --dm-text-inverse: var(--dm-slate-0);
+
+  --dm-border-default: var(--dm-slate-200);
+  --dm-border-strong: var(--dm-slate-300);
+  --dm-border-focus: var(--dm-blue-600);
+
+  --dm-brand-primary: var(--dm-blue-600);
+  --dm-brand-hover: var(--dm-blue-700);
+  --dm-brand-active: var(--dm-blue-800);
+  --dm-brand-text: var(--dm-blue-600);
+
+  /* 시스템 상태 컬러 (금융 수익률과 엄격 분리) */
+  --dm-status-success: #0e8a5f;
+  --dm-status-success-bg: #e7f7f1;
+  --dm-status-warning: #b86e00;
+  --dm-status-warning-bg: #fef5e6;
+  --dm-status-danger: #c92a2a;
+  --dm-status-danger-bg: #fdecec;
+  --dm-status-info: #1a46c8;
+  --dm-status-info-bg: #eef3ff;
+
+  /* 금융 수익률 컬러 - 한국 기준 (기본: 상승 빨강 / 하락 파랑) */
+  --dm-finance-rise: #d93848;
+  --dm-finance-rise-bg: #fff0f2;
+  --dm-finance-fall: #1a46c8;
+  --dm-finance-fall-bg: #eef3ff;
+  --dm-finance-neutral: #66748c;
+  --dm-finance-neutral-bg: #edf1f7;
+  --dm-finance-deposit: #0e8a5f;
+
+  /* 3. Typography */
+  --dm-font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+  /* 4. Spacing (4px 그리드) */
+  --dm-space-1: 4px;
+  --dm-space-2: 8px;
+  --dm-space-3: 12px;
+  --dm-space-4: 16px;
+  --dm-space-5: 20px;
+  --dm-space-6: 24px;
+  --dm-space-8: 32px;
+  --dm-space-10: 40px;
+  --dm-space-12: 48px;
+
+  /* 5. Radius */
+  --dm-radius-xs: 6px;
+  --dm-radius-sm: 10px;
+  --dm-radius-md: 14px;
+  --dm-radius-lg: 20px;
+  --dm-radius-xl: 24px;
+  --dm-radius-full: 9999px;
+
+  /* 6. Elevation (절제된 그림자) */
+  --dm-shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --dm-shadow-md: 0 6px 20px rgba(17, 24, 39, 0.07);
+  --dm-shadow-sheet: 0 -8px 32px rgba(11, 16, 27, 0.16);
+
+  /* 7. Motion */
+  --dm-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --dm-duration-fast: 150ms;
+  --dm-duration-base: 240ms;
+}
+
+/* ==========================================================================
+   Dark Mode Semantic Overrides
+   ========================================================================== */
+[data-theme="dark"] {
+  --dm-bg-canvas: var(--dm-slate-950);
+  --dm-bg-surface: var(--dm-slate-900);
+  --dm-bg-subtle: var(--dm-slate-800);
+  --dm-bg-elevated: #161f30;
+  --dm-bg-brand-subtle: rgba(90, 133, 255, 0.14);
+  --dm-bg-overlay: rgba(4, 7, 13, 0.72);
+
+  --dm-text-primary: #f1f5f9;
+  --dm-text-secondary: #a9b6cc;
+  --dm-text-tertiary: #7b8ba6;
+  --dm-text-disabled: #4e5d75;
+  --dm-text-inverse: #0b101b;
+
+  --dm-border-default: #243047;
+  --dm-border-strong: #33425e;
+  --dm-border-focus: var(--dm-blue-400);
+
+  --dm-brand-primary: #4b7bff;
+  --dm-brand-hover: #648eff;
+  --dm-brand-active: #3968eb;
+  --dm-brand-text: #7ea3ff;
+
+  --dm-status-success: #2dd49a;
+  --dm-status-success-bg: rgba(45, 212, 154, 0.14);
+  --dm-status-warning: #f5b041;
+  --dm-status-warning-bg: rgba(245, 176, 65, 0.14);
+  --dm-status-danger: #f87171;
+  --dm-status-danger-bg: rgba(248, 113, 113, 0.14);
+  --dm-status-info: #7ea3ff;
+  --dm-status-info-bg: rgba(90, 133, 255, 0.16);
+
+  --dm-finance-rise: #ff6b7a;
+  --dm-finance-rise-bg: rgba(255, 107, 122, 0.15);
+  --dm-finance-fall: #6b9bff;
+  --dm-finance-fall-bg: rgba(107, 155, 255, 0.15);
+  --dm-finance-neutral: #94a3b8;
+  --dm-finance-neutral-bg: rgba(148, 163, 184, 0.14);
+  --dm-finance-deposit: #34d399;
+
+  --dm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --dm-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --dm-shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.52);
+}
+
+/* ==========================================================================
+   글로벌 금융 수익률 팔레트 전환 (상승 초록 / 하락 빨강)
+   ========================================================================== */
+[data-finance-palette="global"] {
+  --dm-finance-rise: #0e8a5f;
+  --dm-finance-rise-bg: #e7f7f1;
+  --dm-finance-fall: #d93848;
+  --dm-finance-fall-bg: #fff0f2;
+}
+
+[data-theme="dark"][data-finance-palette="global"] {
+  --dm-finance-rise: #2dd49a;
+  --dm-finance-rise-bg: rgba(45, 212, 154, 0.15);
+  --dm-finance-fall: #ff6b7a;
+  --dm-finance-fall-bg: rgba(255, 107, 122, 0.15);
+}
+
+/* ==========================================================================
+   타이포그래피 & 금융 숫자 유틸리티 클래스
+   ========================================================================== */
+.dm-t-display {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.dm-t-title1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.dm-t-title2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+.dm-t-title3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.dm-t-body1 {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+}
+.dm-t-body2 {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.dm-t-caption1 {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.dm-t-caption2 {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* 금융 금액 및 숫자 고정폭 정렬 (필수 적용) */
+.dm-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}

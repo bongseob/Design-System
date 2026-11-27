@@ -1,0 +1,626 @@
+/* ==========================================================================
+   DailyMaker Design System (DMDS) - 핵심 금융 UI 컴포넌트 스타일
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--dm-font-sans);
+  background-color: var(--dm-bg-canvas);
+  color: var(--dm-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--dm-duration-base) var(--dm-ease-standard),
+    color var(--dm-duration-base) var(--dm-ease-standard);
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   1. Button (버튼)
+   ========================================================================== */
+.dm-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dm-space-2);
+  height: 44px;
+  padding: 0 var(--dm-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--dm-radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color var(--dm-duration-fast) var(--dm-ease-standard),
+    border-color var(--dm-duration-fast) var(--dm-ease-standard),
+    color var(--dm-duration-fast) var(--dm-ease-standard),
+    transform 80ms ease;
+}
+
+.dm-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.dm-btn:focus-visible {
+  outline: 2px solid var(--dm-border-focus);
+  outline-offset: 2px;
+}
+
+.dm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 크기 변형 */
+.dm-btn-lg {
+  height: 52px;
+  padding: 0 var(--dm-space-6);
+  font-size: 16px;
+  border-radius: var(--dm-radius-md);
+}
+.dm-btn-sm {
+  height: 34px;
+  padding: 0 var(--dm-space-3);
+  font-size: 13px;
+  border-radius: var(--dm-radius-sm);
+}
+.dm-btn-block {
+  width: 100%;
+}
+
+/* 스타일 변형 */
+.dm-btn-primary {
+  background-color: var(--dm-brand-primary);
+  color: #ffffff;
+}
+.dm-btn-primary:hover:not(:disabled) {
+  background-color: var(--dm-brand-hover);
+}
+.dm-btn-primary:active:not(:disabled) {
+  background-color: var(--dm-brand-active);
+}
+
+.dm-btn-secondary {
+  background-color: var(--dm-bg-subtle);
+  color: var(--dm-text-primary);
+  border-color: var(--dm-border-default);
+}
+.dm-btn-secondary:hover:not(:disabled) {
+  background-color: var(--dm-border-default);
+}
+
+.dm-btn-ghost {
+  background-color: transparent;
+  color: var(--dm-text-secondary);
+}
+.dm-btn-ghost:hover:not(:disabled) {
+  background-color: var(--dm-bg-subtle);
+  color: var(--dm-text-primary);
+}
+
+.dm-btn-danger {
+  background-color: var(--dm-status-danger-bg);
+  color: var(--dm-status-danger);
+  border-color: transparent;
+}
+.dm-btn-danger:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+/* 로딩 스피너 */
+.dm-btn.is-loading {
+  pointer-events: none;
+  color: transparent;
+}
+.dm-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: dm-spin 0.7s linear infinite;
+}
+.dm-btn-secondary.is-loading::after,
+.dm-btn-ghost.is-loading::after {
+  border-color: rgba(102, 116, 140, 0.3);
+  border-top-color: var(--dm-text-primary);
+}
+
+@keyframes dm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   2. Card & Account Card (카드 / 계좌 카드)
+   ========================================================================== */
+.dm-card {
+  background-color: var(--dm-bg-surface);
+  border: 1px solid var(--dm-border-default);
+  border-radius: var(--dm-radius-lg);
+  padding: var(--dm-space-5);
+  box-shadow: var(--dm-shadow-sm);
+}
+
+.dm-account-card {
+  background-color: var(--dm-bg-surface);
+  border: 1px solid var(--dm-border-default);
+  border-radius: var(--dm-radius-lg);
+  padding: var(--dm-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-4);
+  box-shadow: var(--dm-shadow-sm);
+}
+
+.dm-account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dm-space-3);
+}
+
+.dm-account-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--dm-space-3);
+}
+
+.dm-bank-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--dm-radius-full);
+  background-color: var(--dm-bg-brand-subtle);
+  color: var(--dm-brand-text);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dm-bank-badge.is-emerald {
+  background-color: var(--dm-status-success-bg);
+  color: var(--dm-status-success);
+}
+
+.dm-bank-badge.is-amber {
+  background-color: var(--dm-status-warning-bg);
+  color: var(--dm-status-warning);
+}
+
+.dm-account-balance-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--dm-space-3);
+  flex-wrap: wrap;
+}
+
+.dm-account-number {
+  font-size: 13px;
+  color: var(--dm-text-tertiary);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: var(--dm-radius-xs);
+  transition: background-color var(--dm-duration-fast);
+}
+.dm-account-number:hover {
+  background-color: var(--dm-bg-subtle);
+  color: var(--dm-text-primary);
+}
+
+/* ==========================================================================
+   3. Amount Input (금융 금액 입력 필드)
+   ========================================================================== */
+.dm-amount-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-2);
+}
+
+.dm-amount-box {
+  display: flex;
+  align-items: center;
+  gap: var(--dm-space-2);
+  padding: var(--dm-space-3) var(--dm-space-4);
+  background-color: var(--dm-bg-surface);
+  border: 1.5px solid var(--dm-border-default);
+  border-radius: var(--dm-radius-md);
+  transition: border-color var(--dm-duration-fast), box-shadow var(--dm-duration-fast);
+}
+
+.dm-amount-box:focus-within {
+  border-color: var(--dm-border-focus);
+  box-shadow: 0 0 0 3px var(--dm-bg-brand-subtle);
+}
+
+.dm-amount-box.is-error {
+  border-color: var(--dm-status-danger);
+  box-shadow: 0 0 0 3px var(--dm-status-danger-bg);
+}
+
+.dm-amount-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--dm-text-primary);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.dm-amount-input::placeholder {
+  color: var(--dm-text-disabled);
+  font-weight: 500;
+}
+
+.dm-amount-unit {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dm-text-secondary);
+  flex-shrink: 0;
+}
+
+.dm-amount-helper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--dm-text-secondary);
+}
+
+.dm-amount-helper.is-error {
+  color: var(--dm-status-danger);
+  font-weight: 500;
+}
+
+.dm-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dm-space-2);
+  margin-top: var(--dm-space-1);
+}
+
+.dm-chip {
+  height: 32px;
+  padding: 0 var(--dm-space-3);
+  border: 1px solid var(--dm-border-default);
+  border-radius: var(--dm-radius-full);
+  background-color: var(--dm-bg-surface);
+  color: var(--dm-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dm-duration-fast);
+}
+.dm-chip:hover {
+  border-color: var(--dm-brand-primary);
+  color: var(--dm-brand-text);
+  background-color: var(--dm-bg-brand-subtle);
+}
+
+/* ==========================================================================
+   4. List Row (리스트 로우)
+   ========================================================================== */
+.dm-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dm-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dm-space-3);
+  padding: var(--dm-space-3) var(--dm-space-2);
+  border-radius: var(--dm-radius-md);
+  transition: background-color var(--dm-duration-fast);
+}
+
+.dm-list-row.is-clickable {
+  cursor: pointer;
+}
+.dm-list-row.is-clickable:hover {
+  background-color: var(--dm-bg-subtle);
+}
+
+.dm-list-left {
+  display: flex;
+  align-items: center;
+  gap: var(--dm-space-3);
+  min-width: 0;
+}
+
+.dm-list-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dm-list-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dm-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dm-list-sub {
+  font-size: 13px;
+  color: var(--dm-text-tertiary);
+}
+
+.dm-list-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.dm-list-amount {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-list-amount.is-deposit {
+  color: var(--dm-finance-deposit);
+}
+.dm-list-amount.is-rise {
+  color: var(--dm-finance-rise);
+}
+.dm-list-amount.is-fall {
+  color: var(--dm-finance-fall);
+}
+
+/* ==========================================================================
+   5. Badge & Tag (상태 및 금융 등락 배지)
+   ========================================================================== */
+.dm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 var(--dm-space-2);
+  border-radius: var(--dm-radius-xs);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-badge-success {
+  background-color: var(--dm-status-success-bg);
+  color: var(--dm-status-success);
+}
+.dm-badge-warning {
+  background-color: var(--dm-status-warning-bg);
+  color: var(--dm-status-warning);
+}
+.dm-badge-danger {
+  background-color: var(--dm-status-danger-bg);
+  color: var(--dm-status-danger);
+}
+.dm-badge-info {
+  background-color: var(--dm-status-info-bg);
+  color: var(--dm-status-info);
+}
+.dm-badge-rise {
+  background-color: var(--dm-finance-rise-bg);
+  color: var(--dm-finance-rise);
+}
+.dm-badge-fall {
+  background-color: var(--dm-finance-fall-bg);
+  color: var(--dm-finance-fall);
+}
+.dm-badge-neutral {
+  background-color: var(--dm-finance-neutral-bg);
+  color: var(--dm-finance-neutral);
+}
+
+/* ==========================================================================
+   6. Segmented Tabs (탭)
+   ========================================================================== */
+.dm-tabs {
+  display: inline-flex;
+  padding: 4px;
+  background-color: var(--dm-bg-subtle);
+  border-radius: var(--dm-radius-md);
+  gap: 4px;
+}
+
+.dm-tabs.is-full {
+  display: flex;
+  width: 100%;
+}
+
+.dm-tab {
+  flex: 1;
+  height: 36px;
+  padding: 0 var(--dm-space-4);
+  border: none;
+  border-radius: var(--dm-radius-sm);
+  background: transparent;
+  color: var(--dm-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dm-duration-fast);
+}
+
+.dm-tab.is-active {
+  background-color: var(--dm-bg-surface);
+  color: var(--dm-text-primary);
+  box-shadow: var(--dm-shadow-sm);
+}
+
+/* ==========================================================================
+   7. Security & Trust Banner (금융 보안/안내 배너)
+   ========================================================================== */
+.dm-security-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dm-space-3);
+  padding: var(--dm-space-3) var(--dm-space-4);
+  border-radius: var(--dm-radius-md);
+  background-color: var(--dm-bg-brand-subtle);
+  border: 1px solid transparent;
+  color: var(--dm-text-primary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dm-security-banner.is-warning {
+  background-color: var(--dm-status-warning-bg);
+  color: var(--dm-text-primary);
+}
+
+.dm-security-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--dm-brand-text);
+}
+
+.dm-security-banner.is-warning .dm-security-icon {
+  color: var(--dm-status-warning);
+}
+
+/* ==========================================================================
+   8. Bottom Sheet (적정 마찰용 확인 바텀시트)
+   ========================================================================== */
+.dm-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--dm-bg-overlay);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dm-duration-base) var(--dm-ease-standard);
+}
+
+.dm-sheet-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dm-sheet {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--dm-bg-elevated);
+  border-top-left-radius: var(--dm-radius-xl);
+  border-top-right-radius: var(--dm-radius-xl);
+  padding: var(--dm-space-3) var(--dm-space-6) var(--dm-space-6);
+  box-shadow: var(--dm-shadow-sheet);
+  transform: translateY(100%);
+  transition: transform 280ms var(--dm-ease-standard);
+}
+
+.dm-sheet-backdrop.is-open .dm-sheet {
+  transform: translateY(0);
+}
+
+.dm-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--dm-radius-full);
+  background-color: var(--dm-border-strong);
+  margin: 0 auto var(--dm-space-4);
+}
+
+.dm-sheet-summary {
+  background-color: var(--dm-bg-subtle);
+  border-radius: var(--dm-radius-md);
+  padding: var(--dm-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-3);
+  margin: var(--dm-space-4) 0;
+}
+
+.dm-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.dm-summary-row span:first-child {
+  color: var(--dm-text-secondary);
+}
+
+.dm-summary-row strong {
+  color: var(--dm-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   9. Toast (하단 플로팅 알림)
+   ========================================================================== */
+.dm-toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-2);
+  pointer-events: none;
+}
+
+.dm-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dm-space-2);
+  padding: 12px 18px;
+  border-radius: var(--dm-radius-full);
+  background-color: var(--dm-slate-900);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--dm-shadow-md);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 220ms var(--dm-ease-standard);
+}
+
+[data-theme="dark"] .dm-toast {
+  background-color: #f1f5f9;
+  color: #0b101b;
+}
+
+.dm-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

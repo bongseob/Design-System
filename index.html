@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-finance-palette="kr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DailyMaker Design System (DMDS) — 금융 디자인 시스템</title>
+  <!-- Pretendard 웹폰트 (오프라인 환경에서는 시스템 한글 폰트로 자동 폴백) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="./tokens/tokens.css" />
+  <link rel="stylesheet" href="./components/components.css" />
+  <style>
+    /* 쇼케이스 문서 레이아웃 전용 스타일 */
+    .docs-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--dm-bg-surface);
+      border-bottom: 1px solid var(--dm-border-default);
+      backdrop-filter: blur(12px);
+    }
+    .docs-header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .docs-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dm-text-primary);
+    }
+    .docs-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--dm-brand-primary), var(--dm-blue-800));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.04em;
+    }
+    .docs-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .docs-nav a {
+      text-decoration: none;
+      color: var(--dm-text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--dm-radius-sm);
+      transition: background-color 150ms, color 150ms;
+    }
+    .docs-nav a:hover {
+      background-color: var(--dm-bg-subtle);
+      color: var(--dm-text-primary);
+    }
+    .docs-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .docs-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--dm-bg-surface) 0%, var(--dm-bg-brand-subtle) 100%);
+      border: 1px solid var(--dm-border-default);
+      border-radius: var(--dm-radius-xl);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .swatch-item {
+      border: 1px solid var(--dm-border-default);
+      border-radius: var(--dm-radius-md);
+      background-color: var(--dm-bg-surface);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 140ms, border-color 140ms;
+    }
+    .swatch-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--dm-brand-primary);
+    }
+    .swatch-color {
+      height: 58px;
+      width: 100%;
+    }
+    .swatch-info {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dm-text-primary);
+    }
+    .swatch-token {
+      font-size: 11px;
+      color: var(--dm-text-tertiary);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--dm-border-default);
+    }
+    .type-row:last-child {
+      border-bottom: none;
+    }
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .phone-frame {
+      background-color: var(--dm-bg-canvas);
+      border: 8px solid var(--dm-slate-900);
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--dm-shadow-md);
+      display: flex;
+      flex-direction: column;
+      min-height: 670px;
+    }
+    [data-theme="dark"] .phone-frame {
+      border-color: #2c384f;
+    }
+    .phone-topbar {
+      background-color: var(--dm-bg-surface);
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--dm-border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .phone-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .phone-tabbar {
+      background-color: var(--dm-bg-surface);
+      border-top: 1px solid var(--dm-border-default);
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .phone-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--dm-text-tertiary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: var(--dm-radius-sm);
+      cursor: pointer;
+    }
+    .phone-tab-btn.is-active {
+      background-color: var(--dm-bg-brand-subtle);
+      color: var(--dm-brand-text);
+    }
+    .writing-box {
+      padding: 16px;
+      border-radius: var(--dm-radius-md);
+      border: 1px solid var(--dm-border-default);
+      background-color: var(--dm-bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .writing-bad {
+      padding: 10px 12px;
+      border-radius: var(--dm-radius-sm);
+      background-color: var(--dm-status-danger-bg);
+      color: var(--dm-status-danger);
+      font-size: 13px;
+    }
+    .writing-good {
+      padding: 10px 12px;
+      border-radius: var(--dm-radius-sm);
+      background-color: var(--dm-status-success-bg);
+      color: var(--dm-status-success);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    @media (max-width: 960px) {
+      .hero-card,
+      .grid-2,
+      .grid-3,
+      .demo-layout {
+        grid-template-columns: 1fr;
+      }
+      .phone-frame {
+        max-width: 400px;
+        width: 100%;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 네비게이션 -->
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a href="#overview" class="docs-brand">
+        <span class="docs-logo">DM</span>
+        <div>
+          <div style="font-size:15px;font-weight:700;letter-spacing:-0.02em;">DailyMaker Design System</div>
+          <div style="font-size:11px;color:var(--dm-text-tertiary);">Modern Banking UI · v1.0</div>
+        </div>
+      </a>
+      <nav class="docs-nav" aria-label="디자인 시스템 섹션">
+        <a href="#overview">개요</a>
+        <a href="#foundation">파운데이션</a>
+        <a href="#components">컴포넌트</a>
+        <a href="#writing">금융 UX · 라이팅</a>
+        <a href="#demo">모바일 앱 데모</a>
+      </nav>
+      <div class="docs-actions">
+        <button id="btn-palette-toggle" class="dm-btn dm-btn-secondary dm-btn-sm" onclick="DMDS.toggleFinancePalette()">
+          수익률: 한국형(빨강↑)
+        </button>
+        <button id="btn-theme-toggle" class="dm-btn dm-btn-primary dm-btn-sm" onclick="DMDS.toggleTheme()">
+          다크 모드
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <!-- 1. 개요 Hero -->
+    <section id="overview" class="hero-card">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <span class="dm-badge dm-badge-info">DMDS v1.0 · Finance Edition</span>
+        </div>
+        <h1 class="dm-t-title1" style="margin:0;">
+          매일의 금융 결정을 명료하게,<br />DailyMaker Design System
+        </h1>
+        <p class="dm-t-body1" style="margin:0;color:var(--dm-text-secondary);">
+          토스 디자인 시스템(TDS)의 명확한 위계와 조립식 생산성을 참조하되,
+          <strong>신뢰 중심의 딥블루·쿨 슬레이트 톤</strong>과 <strong>적정 마찰(Calibrated Friction)</strong> 원칙을 결합한 모던 뱅킹 디자인 시스템입니다.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+          <a href="#demo" class="dm-btn dm-btn-primary" style="text-decoration:none;">송금 데모 직접 체험하기</a>
+          <a href="#foundation" class="dm-btn dm-btn-secondary" style="text-decoration:none;">디자인 토큰 살펴보기</a>
+        </div>
+      </div>
+
+      <div class="dm-card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="dm-t-caption1" style="color:var(--dm-brand-text);">TDS 대비 핵심 차별화 4가지</div>
+        <div class="dm-t-body2"><strong>1. 적정 마찰 설계</strong> — 조회는 즉시, 송금은 바텀시트 재확인</div>
+        <div class="dm-t-body2"><strong>2. 시맨틱 컬러 분리</strong> — 시스템 오류와 금융 수익률 토큰 독립</div>
+        <div class="dm-t-body2"><strong>3. 금융 숫자 정밀도</strong> — <code>tabular-nums</code> + 한글 금액 자동 병기</div>
+        <div class="dm-t-body2"><strong>4. 프라이버시 기본 내장</strong> — 공공장소 잔액 숨김(마스킹) 원탭 토글</div>
+      </div>
+    </section>
+
+    <!-- 2. 파운데이션 -->
+    <section id="foundation">
+      <div class="section-head">
+        <span class="dm-t-caption1" style="color:var(--dm-brand-text);">01. FOUNDATION</span>
+        <h2 class="dm-t-title1" style="margin:0;">컬러 · 타이포그래피 · 숫자 정밀도</h2>
+        <p class="dm-t-body2" style="margin:0;color:var(--dm-text-secondary);">
+          컬러 카드를 클릭하면 CSS 토큰명이 클립보드에 복사됩니다. 우측 상단 버튼으로 다크 모드 및 한국형/글로벌 수익률 팔레트를 실시간 전환해 보세요.
+        </p>
+      </div>
+
+      <div class="dm-card" style="margin-bottom:20px;">
+        <h3 class="dm-t-title3" style="margin:0 0 14px;">시맨틱 & 금융 컬러 토큰</h3>
+        <div class="swatch-grid">
+          <div class="swatch-item" onclick="DMDS.copyText('var(--dm-brand-primary)')">
+            <div class="swatch-color" style="background:var(--dm-brand-primary);"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Brand Primary</span>
+              <span class="swatch-token">--dm-brand-primary</span>
+            </div>
+          </div>
+          <div class="swatch-item" onclick="DMDS.copyText('var(--dm-bg-canvas)')">
+            <div class="swatch-color" style="background:var(--dm-bg-canvas);border-bottom:1px solid var(--dm-border-default);"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Canvas BG</span>
+              <span class="swatch-token">--dm-bg-canvas</span>
+            </div>
+          </div>
+          <div class="swatch-item" onclick="DMDS.copyText('var(--dm-text-primary)')">
+            <div class="swatch-color" style="background:var(--dm-text-primary);"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Text Primary</span>
+              <span class="swatch-token">--dm-text-primary</span>
+            </div>
+          </div>
+          <div class="swatch-item" onclick="DMDS.copyText('var(--dm-status-success)')">
+            <div class="swatch-color" style="background:var(--dm-status-success);"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Status Success</span>
+              <span class="swatch-token">--dm-status-success</span>
+            </div>
+          </div>
+          <div class="swatch-item" onclick="DMDS.copyText('var(--dm-status-warning)')">
+            <div class="swatch-color" style="background:var(--dm-status-warning);"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Status Warning</span>
+              <span class="swatch-token">--dm-status-warning</span>
+            </div>
+          </div>
+          <div class="swatch-item" onclick="DMDS.copyText('var(--dm-status-danger)')">
+            <div class="swatch-color" style="background:var(--dm-status-danger);"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Status Danger</span>
+              <span class="swatch-token">--dm-status-danger</span>
+            </div>
+          </div>
+          <div class="swatch-item" onclick="DMDS.copyText('var(--dm-finance-rise)')">
+            <div class="swatch-color" style="background:var(--dm-finance-rise);"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Finance Rise (상승)</span>
+              <span class="swatch-token">--dm-finance-rise</span>
+            </div>
+          </div>
+          <div class="swatch-item" onclick="DMDS.copyText('var(--dm-finance-fall)')">
+            <div class="swatch-color" style="background:var(--dm-finance-fall);"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Finance Fall (하락)</span>
+              <span class="swatch-token">--dm-finance-fall</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="dm-card">
+          <h3 class="dm-t-title3" style="margin:0 0 8px;">타이포그래피 위계</h3>
+          <div class="type-row">
+            <span class="dm-t-display dm-num">22,930,000원</span>
+            <span class="dm-t-caption2" style="color:var(--dm-text-tertiary);">Display 32px / 700</span>
+          </div>
+          <div class="type-row">
+            <span class="dm-t-title1">어디로 보낼까요?</span>
+            <span class="dm-t-caption2" style="color:var(--dm-text-tertiary);">Title 1 · 24px / 700</span>
+          </div>
+          <div class="type-row">
+            <span class="dm-t-title2">내 계좌 현황</span>
+            <span class="dm-t-caption2" style="color:var(--dm-text-tertiary);">Title 2 · 20px / 700</span>
+          </div>
+          <div class="type-row">
+            <span class="dm-t-body1">수수료는 무료이며, 이체 완료 후에는 취소할 수 없어요.</span>
+            <span class="dm-t-caption2" style="color:var(--dm-text-tertiary);">Body 1 · 15px / 400</span>
+          </div>
+          <div class="type-row">
+            <span class="dm-t-caption1" style="color:var(--dm-text-secondary);">출금 가능 잔액 4,280,000원</span>
+            <span class="dm-t-caption2" style="color:var(--dm-text-tertiary);">Caption 1 · 13px / 500</span>
+          </div>
+        </div>
+
+        <div class="dm-card" style="display:flex;flex-direction:column;gap:14px;">
+          <h3 class="dm-t-title3" style="margin:0;">금융 숫자 정렬 (Tabular Numerals)</h3>
+          <p class="dm-t-body2" style="margin:0;color:var(--dm-text-secondary);">
+            거래내역이나 호가창에서 숫자의 자릿수가 어긋나면 잔액 오독 위험이 커집니다. DMDS는 모든 금액에 <code>.dm-num</code>(고정폭 숫자)을 강제합니다.
+          </p>
+          <div style="padding:14px;border-radius:var(--dm-radius-md);background:var(--dm-bg-subtle);display:flex;flex-direction:column;gap:8px;text-align:right;">
+            <div class="dm-t-title2 dm-num">1,111,110원</div>
+            <div class="dm-t-title2 dm-num">8,888,880원</div>
+            <div class="dm-t-title2 dm-num">4,280,000원</div>
+          </div>
+          <div class="dm-security-banner">
+            <svg class="dm-security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <div>
+              <strong>보안 신뢰 배너 패턴</strong><br />
+              금융 거래 전 본인인증 상태, 수수료 면제 여부, FDS 보호 상태를 명시합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 컴포넌트 플레이그라운드 -->
+    <section id="components">
+      <div class="section-head">
+        <span class="dm-t-caption1" style="color:var(--dm-brand-text);">02. CORE COMPONENTS</span>
+        <h2 class="dm-t-title1" style="margin:0;">핵심 UI 컴포넌트 플레이그라운드</h2>
+        <p class="dm-t-body2" style="margin:0;color:var(--dm-text-secondary);">
+          직접 입력하고 클릭하여 버튼 로딩, 한글 금액 자동 변환, 잔액 초과 검증, 바텀시트와 토스트를 테스트해 보세요.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- 버튼 & 배지 -->
+        <div class="dm-card" style="display:flex;flex-direction:column;gap:18px;">
+          <h3 class="dm-t-title3" style="margin:0;">버튼 (Buttons)</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="dm-btn dm-btn-primary" onclick="DMDS.showToast('Primary 액션이 실행되었어요.')">송금하기</button>
+            <button class="dm-btn dm-btn-secondary" onclick="DMDS.showToast('Secondary 액션이 실행되었어요.')">계좌 관리</button>
+            <button class="dm-btn dm-btn-ghost">취소</button>
+            <button class="dm-btn dm-btn-danger">출금 정지</button>
+            <button class="dm-btn dm-btn-primary" disabled>비활성화</button>
+            <button id="pg-loading-btn" class="dm-btn dm-btn-primary">로딩 테스트</button>
+          </div>
+
+          <h3 class="dm-t-title3" style="margin:6px 0 0;">상태 · 금융 등락 배지 (Badges)</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="dm-badge dm-badge-success">인증 완료</span>
+            <span class="dm-badge dm-badge-warning">한도 주의</span>
+            <span class="dm-badge dm-badge-danger">잔액 부족</span>
+            <span class="dm-badge dm-badge-info">수수료 무료</span>
+            <span class="dm-badge dm-badge-rise">▲ +3.42%</span>
+            <span class="dm-badge dm-badge-fall">▼ -1.18%</span>
+            <span class="dm-badge dm-badge-neutral">0.00%</span>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <button class="dm-btn dm-btn-secondary dm-btn-sm" onclick="DMDS.openSheet('sample-info-sheet')">바텀시트 열기</button>
+            <button class="dm-btn dm-btn-secondary dm-btn-sm" onclick="DMDS.showToast('계좌번호를 클립보드에 복사했어요.')">토스트 띄우기</button>
+          </div>
+        </div>
+
+        <!-- 금액 입력기 플레이그라운드 -->
+        <div class="dm-card" style="display:flex;flex-direction:column;gap:14px;">
+          <h3 class="dm-t-title3" style="margin:0;">금융 금액 입력기 (한도 5,000,000원)</h3>
+          <div class="dm-amount-field">
+            <div id="pg-amount-box" class="dm-amount-box">
+              <input id="pg-amount-input" class="dm-amount-input" type="text" inputmode="numeric" placeholder="얼마를 보낼까요?" />
+              <span class="dm-amount-unit">원</span>
+            </div>
+            <div id="pg-amount-helper" class="dm-amount-helper"></div>
+            <div class="dm-chip-group">
+              <button class="dm-chip" data-pg-add="10000">+1만</button>
+              <button class="dm-chip" data-pg-add="50000">+5만</button>
+              <button class="dm-chip" data-pg-add="100000">+10만</button>
+              <button class="dm-chip" data-pg-add="1000000">+100만</button>
+              <button class="dm-chip" data-pg-add="all">전액</button>
+              <button class="dm-chip" data-pg-add="clear">초기화</button>
+            </div>
+          </div>
+          <p class="dm-t-caption1" style="margin:4px 0 0;color:var(--dm-text-tertiary);">
+            * 500만 원을 초과 입력하면 즉시 에러 보더와 해결 가이드 메시지가 표시됩니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 금융 UX 패턴 & 라이팅 -->
+    <section id="writing">
+      <div class="section-head">
+        <span class="dm-t-caption1" style="color:var(--dm-brand-text);">03. FINANCE UX & WRITING</span>
+        <h2 class="dm-t-title1" style="margin:0;">금융 UX 라이팅 가이드</h2>
+        <p class="dm-t-body2" style="margin:0;color:var(--dm-text-secondary);">
+          모호한 시스템 용어를 없애고, 행동 결과·수수료·해결 방법을 정중하고 간결한 해요체로 전달합니다.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="writing-box">
+          <div class="dm-t-title3">1. 버튼은 구체적 행동으로</div>
+          <div class="writing-bad">Before: 확인 / 이체 처리</div>
+          <div class="writing-good">After: 150,000원 보내기</div>
+        </div>
+        <div class="writing-box">
+          <div class="dm-t-title3">2. 수수료·불가 역전 선행 고지</div>
+          <div class="writing-bad">Before: 이체가 진행됩니다.</div>
+          <div class="writing-good">After: 수수료는 무료이며, 완료 후 취소할 수 없어요.</div>
+        </div>
+        <div class="writing-box">
+          <div class="dm-t-title3">3. 에러는 원인과 해결책 함께</div>
+          <div class="writing-bad">Before: 유효하지 않은 금액입니다.</div>
+          <div class="writing-good">After: 출금 가능 잔액(4,280,000원)을 초과했어요. 금액을 줄여 주세요.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 실제 적용 모바일 금융 앱 데모 -->
+    <section id="demo">
+      <div class="section-head">
+        <span class="dm-t-caption1" style="color:var(--dm-brand-text);">04. LIVE FINANCE APP DEMO</span>
+        <h2 class="dm-t-title1" style="margin:0;">DailyMaker 뱅킹 앱 실시간 데모</h2>
+        <p class="dm-t-body2" style="margin:0;color:var(--dm-text-secondary);">
+          홈(자산 현황) → 송금(금액 입력 + 바텀시트 최종 확인) → 거래내역까지 실제 상태가 연동되는 프로토타입입니다.
+        </p>
+      </div>
+
+      <div class="demo-layout">
+        <!-- 모바일 프레임 -->
+        <div class="phone-frame">
+          <div class="phone-topbar">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="docs-logo" style="width:24px;height:24px;font-size:11px;border-radius:7px;">DM</span>
+              <span style="font-size:15px;font-weight:700;">DailyMaker Bank</span>
+            </div>
+            <button id="demo-privacy-toggle" class="dm-btn dm-btn-ghost dm-btn-sm">잔액 숨김</button>
+          </div>
+
+          <div class="phone-body">
+            <!-- 탭 1: 홈 / 자산 현황 -->
+            <div data-demo-panel="home">
+              <div class="dm-account-card" style="margin-bottom:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="dm-t-caption1" style="color:var(--dm-text-secondary);">총 자산</span>
+                  <span class="dm-badge dm-badge-rise">▲ +2.48%</span>
+                </div>
+                <div id="demo-total-asset" class="dm-t-display dm-num">22,930,000원</div>
+                <div style="display:flex;gap:8px;">
+                  <button class="dm-btn dm-btn-primary dm-btn-sm" style="flex:1;" onclick="document.querySelector('[data-demo-tab=transfer]').click()">송금</button>
+                  <button class="dm-btn dm-btn-secondary dm-btn-sm" style="flex:1;" onclick="document.querySelector('[data-demo-tab=history]').click()">거래내역</button>
+                </div>
+              </div>
+
+              <div class="dm-card" style="padding:14px 16px;">
+                <div class="dm-t-caption1" style="color:var(--dm-text-secondary);margin-bottom:8px;">내 계좌</div>
+                <div class="dm-list">
+                  <div class="dm-list-row">
+                    <div class="dm-list-left">
+                      <span class="dm-bank-badge">DM</span>
+                      <div class="dm-list-text">
+                        <span class="dm-list-title">데일리 입출금 통장</span>
+                        <button class="dm-account-number dm-num" onclick="DMDS.copyText('1002-119-048210', '계좌번호를 복사했어요.')">
+                          1002-119-048210 복사
+                        </button>
+                      </div>
+                    </div>
+                    <div class="dm-list-right">
+                      <span id="demo-checking-balance" class="dm-list-amount">4,280,000원</span>
+                    </div>
+                  </div>
+
+                  <div class="dm-list-row">
+                    <div class="dm-list-left">
+                      <span class="dm-bank-badge is-emerald">투</span>
+                      <div class="dm-list-text">
+                        <span class="dm-list-title">글로벌 ETF 투자 계좌</span>
+                        <span class="dm-list-sub">수익금 +452,000원</span>
+                      </div>
+                    </div>
+                    <div class="dm-list-right">
+                      <span id="demo-invest-balance" class="dm-list-amount">18,650,000원</span>
+                      <span class="dm-badge dm-badge-rise">▲ +2.48%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 탭 2: 송금 플로우 -->
+            <div data-demo-panel="transfer" style="display:none;">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                  <div class="dm-t-title2">누구에게 보낼까요?</div>
+                  <div id="demo-recipient-label" class="dm-t-caption1" style="color:var(--dm-brand-text);margin-top:4px;">
+                    김서연 (데일리메이커 1002-849-291042)
+                  </div>
+                </div>
+
+                <div class="dm-chip-group">
+                  <button class="dm-chip" data-recipient="김서연|데일리메이커|1002-849-291042" style="border-color:var(--dm-brand-primary);background:var(--dm-bg-brand-subtle);color:var(--dm-brand-text);">김서연</button>
+                  <button class="dm-chip" data-recipient="박민준|국민은행|042-21-984102">박민준</button>
+                  <button class="dm-chip" data-recipient="이도현|신한은행|110-482-991204">이도현</button>
+                </div>
+
+                <div class="dm-amount-field">
+                  <div id="demo-transfer-box" class="dm-amount-box">
+                    <input id="demo-transfer-input" class="dm-amount-input" type="text" inputmode="numeric" placeholder="보낼 금액" />
+                    <span class="dm-amount-unit">원</span>
+                  </div>
+                  <div id="demo-transfer-helper" class="dm-amount-helper"></div>
+                  <div class="dm-chip-group">
+                    <button class="dm-chip" data-demo-add="10000">+1만</button>
+                    <button class="dm-chip" data-demo-add="50000">+5만</button>
+                    <button class="dm-chip" data-demo-add="100000">+10만</button>
+                    <button class="dm-chip" data-demo-add="all">전액</button>
+                  </div>
+                </div>
+
+                <div class="dm-security-banner">
+                  <svg class="dm-security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <div>데일리메이커 FDS 실시간 이상거래 탐지가 활성화되어 있습니다.</div>
+                </div>
+
+                <button id="demo-open-confirm-btn" class="dm-btn dm-btn-primary dm-btn-lg dm-btn-block" disabled>
+                  금액을 입력해 주세요
+                </button>
+              </div>
+            </div>
+
+            <!-- 탭 3: 거래내역 -->
+            <div data-demo-panel="history" style="display:none;">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="dm-tabs is-full">
+                  <button class="dm-tab is-active" data-tx-filter="all">전체</button>
+                  <button class="dm-tab" data-tx-filter="deposit">입금</button>
+                  <button class="dm-tab" data-tx-filter="withdraw">출금</button>
+                </div>
+                <div class="dm-card" style="padding:8px 12px;">
+                  <div id="demo-tx-list" class="dm-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-tabbar">
+            <button class="phone-tab-btn is-active" data-demo-tab="home">홈 · 자산</button>
+            <button class="phone-tab-btn" data-demo-tab="transfer">송금</button>
+            <button class="phone-tab-btn" data-demo-tab="history">거래내역</button>
+          </div>
+        </div>
+
+        <!-- 데모 설계 포인트 설명 -->
+        <div class="dm-card" style="display:flex;flex-direction:column;gap:16px;">
+          <h3 class="dm-t-title2" style="margin:0;">이 데모에 적용된 금융 UX 패턴</h3>
+          <div class="dm-list">
+            <div class="dm-list-row">
+              <div class="dm-list-text">
+                <span class="dm-list-title">1. 프라이버시 잔액 마스킹</span>
+                <span class="dm-list-sub">상단 '잔액 숨김' 버튼으로 공공장소에서도 민감한 총 자산을 즉시 가릴 수 있습니다.</span>
+              </div>
+            </div>
+            <div class="dm-list-row">
+              <div class="dm-list-text">
+                <span class="dm-list-title">2. 한글 금액 병기 & 잔액 초과 방어</span>
+                <span class="dm-list-sub">송금 탭에서 금액을 입력하면 한글 금액이 실시간 표기되며, 잔액 초과 시 버튼이 비활성화됩니다.</span>
+              </div>
+            </div>
+            <div class="dm-list-row">
+              <div class="dm-list-text">
+                <span class="dm-list-title">3. 적정 마찰(Calibrated Friction) 바텀시트</span>
+                <span class="dm-list-sub">'보내기'를 누르면 즉시 출금되지 않고, 받는 분·계좌번호·한글 금액·수수료 0원·출금 후 잔액을 한 번 더 확인합니다.</span>
+              </div>
+            </div>
+            <div class="dm-list-row">
+              <div class="dm-list-text">
+                <span class="dm-list-title">4. 실시간 거래내역 동기화</span>
+                <span class="dm-list-sub">송금을 완료하면 총 자산과 입출금 통장 잔액이 차감되고, 거래내역 최상단에 즉시 기록됩니다.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 바텀시트 1: 송금 최종 확인 (적정 마찰) -->
+  <div id="transfer-confirm-sheet" class="dm-sheet-backdrop" aria-hidden="true" onclick="if(event.target===this) DMDS.closeSheet('transfer-confirm-sheet')">
+    <div class="dm-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="dm-sheet-handle"></div>
+      <h3 id="sheet-title" class="dm-t-title2" style="margin:0;">이체 내용을 확인해 주세요</h3>
+      <p class="dm-t-body2" style="margin:6px 0 0;color:var(--dm-text-secondary);">
+        수수료는 무료이며, 이체 완료 후에는 취소할 수 없어요.
+      </p>
+
+      <div class="dm-sheet-summary">
+        <div class="dm-summary-row">
+          <span>받는 분</span>
+          <strong id="sheet-recipient">-</strong>
+        </div>
+        <div class="dm-summary-row">
+          <span>계좌번호</span>
+          <strong id="sheet-account" class="dm-num">-</strong>
+        </div>
+        <div class="dm-summary-row">
+          <span>보낼 금액</span>
+          <strong id="sheet-amount" style="color:var(--dm-brand-text);">-</strong>
+        </div>
+        <div class="dm-summary-row">
+          <span>수수료</span>
+          <strong>0원 (면제)</strong>
+        </div>
+        <div class="dm-summary-row">
+          <span>출금 후 예상 잔액</span>
+          <strong id="sheet-after">-</strong>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button class="dm-btn dm-btn-secondary dm-btn-lg" style="flex:1;" onclick="DMDS.closeSheet('transfer-confirm-sheet')">취소</button>
+        <button id="sheet-confirm-transfer-btn" class="dm-btn dm-btn-primary dm-btn-lg" style="flex:2;">이대로 보내기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 바텀시트 2: 컴포넌트 플레이그라운드 샘플 -->
+  <div id="sample-info-sheet" class="dm-sheet-backdrop" aria-hidden="true" onclick="if(event.target===this) DMDS.closeSheet('sample-info-sheet')">
+    <div class="dm-sheet" role="dialog" aria-modal="true">
+      <div class="dm-sheet-handle"></div>
+      <h3 class="dm-t-title2" style="margin:0;">DailyMaker 바텀시트 패턴</h3>
+      <p class="dm-t-body2" style="margin:8px 0 18px;color:var(--dm-text-secondary);">
+        모바일 엄지 영역에서 자연스럽게 의사결정을 완료할 수 있도록 설계했습니다. ESC 키나 배경 클릭으로 닫을 수 있습니다.
+      </p>
+      <button class="dm-btn dm-btn-primary dm-btn-lg dm-btn-block" onclick="DMDS.closeSheet('sample-info-sheet')">확인했어요</button>
+    </div>
+  </div>
+
+  <script src="./components/components.js"></script>
+</body>
+</html>
